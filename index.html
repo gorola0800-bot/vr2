@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="臺中張家祖廟單場景與多場景 VR 全景導覽。">
+<title>臺中張家祖廟｜VR 全景導覽</title>
+<style>
+  :root {
+    --bg: #f7f5f1;
+    --surface: #ffffff;
+    --ink: #272720;
+    --muted: #65665e;
+    --accent: #8e4836;
+    --line: #e5e0d8;
+    --radius: 18px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-underline-offset: 4px; }
+  a:hover { color: #612f23; }
+  a:focus-visible { outline: 3px solid #bd8765; outline-offset: 4px; border-radius: 3px; }
+  .wrap { width: min(1120px, calc(100% - 56px)); margin-inline: auto; }
+  .masthead { padding: 20px 0; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .masthead .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: .06em; }
+  .brand-mark { width: 5px; height: 25px; background: var(--accent); border-radius: 3px; }
+  .location { color: var(--muted); font-size: 13px; }
+  main { padding-block: 46px 48px; }
+  .intro { margin-bottom: 38px; max-width: 900px; }
+  .eyebrow { color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .14em; margin: 0 0 8px; }
+  h1 { font-size: clamp(34px, 5vw, 56px); margin: 0 0 16px; line-height: 1.22; letter-spacing: -.035em; font-weight: 800; }
+  .description { font-size: clamp(16px, 2vw, 18px); margin: 0 0 15px; line-height: 1.9; }
+  .source { font-size: 13px; color: var(--muted); margin: 0; }
+  .tour { margin-block: 0 28px; padding: 21px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 7px 24px #3c302208; border-radius: var(--radius); }
+  .tour-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 15px; }
+  h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.4; margin: 0; letter-spacing: -.025em; }
+  .tip { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
+  .external { flex: 0 0 auto; white-space: nowrap; font-size: 13px; font-weight: 600; }
+  .viewer { overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: #eeeae3; }
+  iframe { display: block; border: 0; width: 100%; height: clamp(380px, 65vh, 640px); }
+  /* 原單場景頁面內的全景區固定為 600 × 400 像素；等比例顯示以避免留白或手機裁切。 */
+  .viewer-single { position: relative; aspect-ratio: 3 / 2; --single-scale: 1; }
+  .viewer-single iframe {
+    position: absolute;
+    top: calc(-8px * var(--single-scale));
+    left: calc(-8px * var(--single-scale));
+    width: 616px;
+    height: 416px;
+    transform-origin: top left;
+    transform: scale(var(--single-scale));
+  }
+  .viewer-single:fullscreen { background: #000; }
+  .network-tip { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 8px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 20px 0; color: var(--muted); font-size: 13px; }
+  @media (max-width: 600px) {
+    .wrap { width: calc(100% - 28px); }
+    .masthead { padding: 15px 0; }
+    .brand { font-size: 14px; }
+    .location { font-size: 12px; }
+    main { padding-block: 28px 30px; }
+    .intro { margin-bottom: 26px; }
+    .tour { padding: 13px; border-radius: 14px; margin-bottom: 22px; }
+    .tour-head { align-items: flex-start; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+    .viewer { border-radius: 10px; }
+    iframe { height: clamp(340px, 60vh, 510px); }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"></span>張家祖廟 VR 導覽</div>
+    <span class="location">臺中 · 西屯</span>
+  </div>
+</header>
+<main class="wrap">
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">臺中市定古蹟</p>
+    <h1 id="page-title">走進張家祖廟</h1>
+    <p class="description">位於臺中市西屯區的張家祖廟，建於日治時期的 1904 年，是張氏家族祭祀祖先的祠堂。祖廟採傳統四合院格局，前方設有半月池及惜字亭，左右兩側的建築工法各具特色，於 1985 年被指定為古蹟，保留了臺灣傳統祠堂的歷史與建築之美。</p>
+    <p class="source">資料來源：<a href="https://www.tchac.taichung.gov.tw/building?pid=7&amp;uid=33" target="_blank" rel="noopener noreferrer">臺中市文化資產處｜臺中張家祖廟</a></p>
+  </section>
+  <section class="tour" aria-labelledby="single-title">
+    <div class="tour-head">
+      <div>
+        <h2 id="single-title">單場景 VR 導覽</h2>
+        <p class="tip">拖曳畫面，從不同角度欣賞全景。</p>
+      </div>
+      <a class="external" href="https://gorola0800-bot.github.io/vr1/" target="_blank" rel="noopener noreferrer">在新分頁開啟 ↗</a>
+    </div>
+    <div class="viewer viewer-single" id="single-viewer">
+      <iframe src="https://gorola0800-bot.github.io/vr1/" title="張家祖廟單場景 VR 全景" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>
+    </div>
+  </section>
+  <section class="tour" aria-labelledby="multi-title">
+    <div class="tour-head">
+      <div>
+        <h2 id="multi-title">多場景 VR 導覽</h2>
+        <p class="tip">透過原導覽中的場景操作，探索祖廟不同區域。</p>
+      </div>
+      <a class="external" href="https://gorola0800-bot.github.io/vr2/tour" target="_blank" rel="noopener noreferrer">在新分頁開啟 ↗</a>
+    </div>
+    <div class="viewer">
+      <iframe src="https://gorola0800-bot.github.io/vr2/tour" title="張家祖廟多場景 VR 全景" allow="fullscreen; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe>
+    </div>
+  </section>
+  <p class="network-tip">VR 內容來自原有 GitHub Pages 網頁，需連線至網際網路才能載入。</p>
+</main>
+<footer><div class="wrap">觀光媒體設計課程 · 張家祖廟 VR 全景導覽</div></footer>
+<script>
+  // 保持兩個原始網頁不變，使用等比例方式配合視窗尺寸。
+  const singleViewer = document.getElementById('single-viewer');
+  function resizeSingleViewer() {
+    singleViewer.style.setProperty('--single-scale', singleViewer.clientWidth / 600);
+  }
+  resizeSingleViewer();
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resizeSingleViewer).observe(singleViewer);
+  } else {
+    window.addEventListener('resize', resizeSingleViewer);
+  }
+</script>
+</body>
+</html>
